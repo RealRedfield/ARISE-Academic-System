@@ -1216,15 +1216,15 @@ body{
       <div class="ring-list" id="ring-list"></div></div>
     </div>
 
-    <div class="section-title"><span class="t">Daily Quest</span></div>
+    <div id="home-dq"><div class="section-title"><span class="t">Daily Quest</span></div>
     <div id="quest-area"></div>
-    <div id="daily-cap-note" style="margin:0 16px 14px; font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); text-align:center;"></div>
+    <div id="daily-cap-note" style="margin:0 16px 14px; font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); text-align:center;"></div></div><div id="home-notice"></div>
 
-    <div class="section-title"><span class="t">Sealed Side Quests</span></div>
+    <div id="home-sq"><div class="section-title"><span class="t">Sealed Side Quests</span></div>
     <div class="sys-panel"><div class="tick-bl"></div><div class="tick-br"></div>
       <div class="sys-label">Optional · Forbidden · High Reward</div>
       <div id="sidequest-list"></div>
-    </div>
+    </div></div>
 
     <div class="section-title"><span class="t">Plan Your Day</span></div>
     <div class="sys-panel" id="schedule-panel">
@@ -1342,7 +1342,7 @@ body{
     <div class="section-title"><span class="t">Daily Planner</span></div>
     <div class="quest-card pl-notice" id="planner-notice">
       <div class="quest-head"><h3>System Notice</h3><div class="quest-timer pl-count" id="planner-countdown">--:--:--</div></div>
-      <div class="quest-subnote" id="planner-notice-text">Time remaining to clear today's study plan.</div>
+      <div class="quest-subnote" id="planner-notice-text">Time remaining to clear today's study plan · deadline <b id="pl-dl">00:00</b></div>
       <div class="quest-progress-row"><div class="xpbar"><i id="pl-fill" style="--pct:0%"></i></div><span class="pill" id="pl-count">0/0</span></div>
       <div id="pl-summary"></div>
     </div>
@@ -1378,7 +1378,7 @@ body{
   <div class="fx-wide" id="fx-stats">
     <div class="section-title"><span class="t">Performance</span></div>
     <div class="sys-panel"><div class="tick-bl"></div><div class="tick-br"></div>
-      <div class="fx-seg" id="fx-seg"></div>
+      <div class="stx-kpis" id="fx-kpi"></div><div class="stx-nav" id="fx-nav"></div><div class="fx-seg" id="fx-seg"></div>
       <div id="fx-chart"></div><div class="pl-meta" id="fx-sum"></div>
     </div>
   </div>
@@ -1398,31 +1398,41 @@ body{
     <div class="stat-grid" id="stat-grid-2"></div>
 
     <div class="section-title"><span class="t">Consistency Streak</span></div>
-    <div class="streak-row" id="streak-row"></div>
+    <div class="sys-panel stx-panel"><div class="tick-bl"></div><div class="tick-br"></div><div id="stx-streak"></div></div>
 
     <div class="section-title"><span class="t">Weekly Activity</span></div>
-    <div class="chart-box"><svg id="chart-weekly" viewBox="0 0 300 140"></svg></div>
+    <div class="sys-panel stx-panel"><div class="tick-bl"></div><div class="tick-br"></div><div id="stx-week"></div></div>
 
     <div class="section-title"><span class="t">Stat Growth Over Time</span></div>
-    <div class="chart-box"><svg id="chart-stats" viewBox="0 0 300 140"></svg></div>
+    <div class="sys-panel stx-panel"><div class="tick-bl"></div><div class="tick-br"></div><div id="stx-growth"></div></div>
     </div><!-- /dcol 1 -->
     <div class="dcol">
     <div class="section-title"><span class="t">Sleep Log</span></div>
-    <div class="sys-panel">
+    <div class="sys-panel stx-panel">
       <div class="tick-bl"></div><div class="tick-br"></div>
-      <div class="sys-label">Record last night</div>
+      <div class="stx-kpis" id="stx-sl-kpi"></div>
+      <div class="sys-label">Record a night</div>
       <div class="row">
         <div class="field" style="flex:1;"><label>Bedtime</label><input type="time" id="sleep-bed" value="23:30"></div>
         <div class="field" style="flex:1;"><label>Wake-up</label><input type="time" id="sleep-wake" value="07:00"></div>
       </div>
-      <div class="field"><label>Wake-up date</label><input type="date" id="sleep-date"></div>
+      <div class="field"><label>Wake-up date (Jalali)</label>
+        <div class="stx-pick" id="stx-sl-pick"></div>
+        <input type="hidden" id="sleep-date">
+      </div>
+      <div class="stx-quick"><button class="btn" data-stx="slq:today">Today</button><button class="btn" data-stx="slq:yest">Yesterday</button></div>
+      <div class="stx-prev" id="stx-sl-prev"></div>
       <button class="btn primary full" id="sleep-log">Log Sleep</button>
+      <div class="sys-label" style="margin-top:16px">Sleep trend</div>
       <div class="sleep-seg" id="sleep-seg">
         <button class="btn on" data-r="day">Days</button><button class="btn" data-r="week">Weeks</button><button class="btn" data-r="month">Months</button>
       </div>
       <svg id="chart-sleep" viewBox="0 0 320 170" style="width:100%;"></svg>
       <div class="sleep-sum" id="sleep-sum"></div>
-      <div id="sleep-list" style="margin-top:12px;"></div>
+      <div class="sys-label" style="margin-top:16px">Sleep calendar</div>
+      <div id="stx-sl-cal"></div>
+      <div class="sys-label" style="margin-top:16px">Recent nights</div>
+      <div id="sleep-list" style="margin-top:6px;"></div>
     </div>
     </div><!-- /dcol 2 -->
   </div>
@@ -1488,6 +1498,12 @@ body{
       <p style="font-size:11.5px; color:var(--ink-dim); line-height:1.5;">
         Looping background music. It starts after your first tap, pauses when the app is in the background, and is saved on this device. Sound effects have their own switch in Settings above.
       </p>
+    </div>
+
+    <div class="section-title"><span class="t">System Notice &amp; Home</span></div>
+    <div class="sys-panel">
+      <div class="tick-bl"></div><div class="tick-br"></div>
+      <div id="prof-extra"></div>
     </div>
 
     <div class="section-title"><span class="t">Hunter Profile</span></div>
@@ -2099,7 +2115,7 @@ function findBoss(id){ return BOSSES.find(b=>b.id===id) || ELITE_BOSSES.find(b=>
 
 function defaultState(){
   return {
-    onboarded:false,
+    onboarded:false, noticeTime:'00:00', showDailyQuests:true, showSideQuests:true,
     profile:{ name:"Hunter", height:175, weight:70, age:25, equipment:[], goal:"balanced", baseline:{pushups:10,squats:15,cardio:"low"}, trainingDaysOfWeek:[1,2,4,5] },
     rank:"E", level:1, xp:0, gold:0,
     stats:{ STR:10, AGI:10, VIT:10, SEN:10 },
@@ -2232,7 +2248,7 @@ function save(skipCloudPush){
 }
 
 /* ======================= UTIL ======================= */
-function todayStr(){ return new Date().toISOString().slice(0,10); }
+function todayStr(){ return new Date(Date.now()-nzCut()*60000).toISOString().slice(0,10); }
 function daysBetween(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
 function rankColorVar(r){ return `var(--rank-${r})`; }
 function clamp(n,min,max){ return Math.max(min,Math.min(max,n)); }
@@ -2539,7 +2555,7 @@ function updateQuestTimer(){
   const timerEl = document.getElementById('quest-timer');
   if(!timerEl) return;
   const now = new Date();
-  const end = new Date(); end.setHours(23,59,59,999);
+  const end = nzEnd(now);
   let diff = Math.max(0, end-now);
   const h = String(Math.floor(diff/3600000)).padStart(2,'0');
   const m = String(Math.floor(diff%3600000/60000)).padStart(2,'0');
@@ -3833,9 +3849,7 @@ document.getElementById('suggest-activity-btn').addEventListener('click', showAc
 
 function formatTime12h(hhmm){
   const [h,m] = hhmm.split(':').map(Number);
-  const period = h>=12 ? 'PM' : 'AM';
-  const h12 = h%12===0 ? 12 : h%12;
-  return `${h12}:${String(m).padStart(2,'0')} ${period}`;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
 }
 
 function renderSchedule(){
@@ -4648,7 +4662,7 @@ function renderQuote(){
 // Lowering a count never claws XP back; only work above the old high-water mark pays.
 const PLANNER_BONUS_XP = PERFECT_DAY_BONUS_XP;   // reuse the existing once-a-day bonus balance
 const PLANNER_BONUS_MIN_RATIO = 0.5;             // bonus needs >= 50% of planned minutes actually logged
-function plDay(d){ d=d||new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function plDay(d){ d=d||new Date(Date.now()-nzCut()*60000); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function plId(p){ return p+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 function plEsc(x){ return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function plInt(v,max){ const n=Math.floor(Number(v)); return (isFinite(n)&&n>0) ? Math.min(n,max) : 0; }
@@ -4851,7 +4865,7 @@ function renderPlanner(){
 function updatePlannerCountdown(){
   const el=document.getElementById('planner-countdown'); if(!el) return;
   if(plShownDay && plShownDay!==plDay()){ plannerRoll(); renderPlanner(); renderAll(); } // midnight crossed while open
-  const now=new Date(), end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,0,0);
+  const now=new Date(), end=nzEnd(now);
   const d=Math.max(0,end-now), p=n=>String(n).padStart(2,'0');
   el.textContent=`${p(Math.floor(d/3600000))}:${p(Math.floor(d%3600000/60000))}:${p(Math.floor(d%60000/1000))}`;
 }
@@ -5585,7 +5599,7 @@ const SIDE_POOL = [
   {name:'Zamzame-ye Vocab', desc:'Learn and recite 30 new English words aloud, twice.', t:30, u:'words', xp:65, g:22, p:2},
   {name:'Dars-e Otagh-e Khali', desc:'Teach one hard topic aloud to an empty room for 15 minutes.', t:15, u:'min', xp:70, g:25, p:2},
   {name:'Mehrab-e Khalase', desc:'Write a one-page summary of your hardest lesson, from memory.', t:1, u:'page', xp:75, g:25, p:3},
-  {name:'Raz-e Nimeshab', desc:'Study 45 focused minutes between 10 PM and midnight.', t:45, u:'min', xp:95, g:32, p:4},
+  {name:'Raz-e Nimeshab', desc:'Study 45 focused minutes between 22:00 and midnight.', t:45, u:'min', xp:95, g:32, p:4},
   {name:'Neberd-e Zaman', desc:'Solve 25 timed tests, one minute each. No pausing.', t:25, u:'tests', xp:90, g:30, p:3}
 ];
 function ensureSideQuests(){
@@ -5832,7 +5846,7 @@ async function pushLocalToCloud(){
   try{
     await CloudSync.saveCloudState(state);
     const lastSyncedEl = document.getElementById('cloudsync-last-synced');
-    if(lastSyncedEl) lastSyncedEl.textContent = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    if(lastSyncedEl) lastSyncedEl.textContent = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', hour12:false});
   }catch(err){
     console.error('Cloud Sync push failed', err);
   }
@@ -6469,6 +6483,332 @@ setTimeout(rpTrack,2000);
 setInterval(()=>{ if(document.hidden) return; const ch=rpTrack(), v=document.getElementById('view-reports'); if(ch&&v&&v.classList.contains('active')) rpRender(); },3000);
 
 
+
+/* ======================= STATS TAB v2 (Jalali calendar) ======================= */
+const STX={y:null,m:null,sy:null,sm:null,wk:null,gr:'30'};
+function stxInit(){ if(STX.y!==null) return; const t=plDay(), j=jOfKey(t); STX.y=j[0]; STX.m=j[1]; STX.sy=j[0]; STX.sm=j[1]; STX.wk=rpAdd(t,-jDow(t)); }
+function stxLbl(k){ const j=jOfKey(k); return j[2]+' '+FX_MON[j[1]-1].slice(0,3); }
+function stxFull(k){ const j=jOfKey(k); return FX_WD[jDow(k)]+' '+j[2]+' '+FX_MON[j[1]-1]+' '+j[0]; }
+function stxShort(min){ min=Math.round(min||0); if(!min) return '0'; const h=Math.floor(min/60), m=min%60; return h?(m?h+'h'+String(m).padStart(2,'0'):h+'h'):m+'m'; }
+function stxDelta(cur,prev){ if(!prev) return cur?'<span class="up">▲ new</span>':'<span>—</span>'; const p=Math.round((cur-prev)/prev*100); return p===0?'<span>= last</span>':`<span class="${p>0?'up':'dn'}">${p>0?'▲':'▼'} ${Math.abs(p)}%</span>`; }
+function stxWeekTitle(start){ const a=jOfKey(start), b=jOfKey(rpAdd(start,6)); return a[1]===b[1]?`${a[2]}–${b[2]} ${FX_MON[a[1]-1]} ${a[0]}`:`${a[2]} ${FX_MON[a[1]-1].slice(0,3)} – ${b[2]} ${FX_MON[b[1]-1].slice(0,3)} ${b[0]}`; }
+function stxDay(key){
+  const today=plDay(); if(key>today) return 'future';
+  if((state.questClearDates||[]).includes(key)) return 'ok';
+  const c=fxCls(fxInfo(key),key);
+  if(c==='ok') return 'ok';
+  if((state.failedDates||[]).includes(key)||c==='bad') return 'bad';
+  return 'none';
+}
+const STX_WDH=()=>FX_WD.map((w,n)=>`<div class="h ${n===6?'fri':''}">${w}</div>`).join('');
+
+/* ---- Consistency streak: Jalali month calendar ---- */
+function renderStreakRow(){
+  stxInit(); const box=document.getElementById('stx-streak'); if(!box) return;
+  const today=plDay(), len=jLen(STX.y,STX.m), off=jDow(jKey(STX.y,STX.m,1));
+  let cells='', ok=0, bad=0;
+  for(let n=0;n<off;n++) cells+='<div class="stx-cd out"></div>';
+  for(let d=1;d<=len;d++){
+    const k=jKey(STX.y,STX.m,d), s=stxDay(k); if(s==='ok') ok++; else if(s==='bad') bad++;
+    cells+=`<div class="stx-cd ${s} ${k===today?'today':''}" title="${stxFull(k)}"><b>${d}</b><small>${s==='ok'?'✓':s==='bad'?'✕':''}</small></div>`;
+  }
+  const rate=(ok+bad)?Math.round(ok/(ok+bad)*100):0, cur=state.streak||0, best=state.longestStreak||0;
+  box.innerHTML=`<div class="stx-kpis">
+      <div class="stx-k hot"><small>🔥 Current</small><b>${cur}</b><em>${cur===1?'day':'days'} in a row</em></div>
+      <div class="stx-k gold"><small>Best streak</small><b>${best}</b><em>${best===1?'day':'days'}</em></div>
+      <div class="stx-k ${rate>=70?'good':rate>=40?'gold':'bad'}"><small>Month rate</small><b>${rate}%</b><em>${ok} ✓ · ${bad} ✕</em></div>
+    </div>
+    <div class="stx-nav"><button class="btn" data-stx="sprev">‹</button><div class="ttl">${FX_MON[STX.m-1]} ${STX.y}</div><button class="btn" data-stx="stoday">Today</button><button class="btn" data-stx="snext">›</button></div>
+    <div class="stx-cal">${STX_WDH()}${cells}</div>
+    <div class="stx-leg"><span><i class="ok"></i>Cleared</span><span><i class="bad"></i>Missed</span><span><i></i>No data</span></div>`;
+}
+
+/* ---- Weekly activity: Jalali week (Saturday → Friday) ---- */
+function renderWeeklyChart(){
+  stxInit(); const box=document.getElementById('stx-week'); if(!box) return;
+  const M=rpMaps(), today=plDay(), cleared=new Set(state.questClearDates||[]), hist={};
+  (state.history||[]).forEach(h=>{ hist[h.date]=(hist[h.date]||0)+1; });
+  const mk=st=>{ const a=[]; for(let n=0;n<7;n++){ const k=rpAdd(st,n); a.push({k,n,min:M.mins[k]||0,done:M.done[k]||0,act:(hist[k]||0)+(cleared.has(k)?1:0)+(M.done[k]||0),s:stxDay(k)}); } return a; };
+  const cur=mk(STX.wk), prev=mk(rpAdd(STX.wk,-7)), sum=(a,f)=>a.reduce((x,y)=>x+y[f],0);
+  const tMin=sum(cur,'min'), pMin=sum(prev,'min'), tAct=sum(cur,'act'), pAct=sum(prev,'act');
+  const mx=Math.max(60,...cur.map(x=>x.min)), bestMin=Math.max(...cur.map(x=>x.min)), active=cur.filter(x=>x.act>0||x.min>0).length;
+  const isNow=STX.wk===rpAdd(today,-jDow(today));
+  const bars=cur.map(x=>{ const j=jOfKey(x.k), h=Math.round(x.min/mx*118);
+    return `<div class="stx-bc ${x.s} ${x.k===today?'today':''} ${x.min>0&&x.min===bestMin?'best':''}" title="${stxFull(x.k)} · ${rpHM(x.min)} · ${x.act} activities"><div class="stx-track"><span class="v">${x.min?stxShort(x.min):''}</span><div class="bar" style="height:${x.min?Math.max(h,4):3}px"></div></div><div class="lb"><small>${FX_WD[x.n]}</small><b>${j[2]}</b></div><div class="stx-dots">${'<i></i>'.repeat(Math.min(x.act,6))}</div></div>`; }).join('');
+  box.innerHTML=`<div class="stx-nav"><button class="btn" data-stx="wprev">‹ Week</button><div class="ttl">${stxWeekTitle(STX.wk)}<small>${isNow?'THIS WEEK':'SAT → FRI'}</small></div><button class="btn" data-stx="wnext">Week ›</button></div>
+    <div class="stx-bars">${bars}</div>
+    <div class="stx-kpis" style="margin:14px 0 0">
+      <div class="stx-k"><small>Study time</small><b>${rpHM(tMin)}</b><em>${stxDelta(tMin,pMin)}</em></div>
+      <div class="stx-k vio"><small>Activities</small><b>${tAct}</b><em>${stxDelta(tAct,pAct)}</em></div>
+      <div class="stx-k good"><small>Active days</small><b>${active}/7</b><em>best ${bestMin?rpHM(bestMin):'—'}</em></div>
+    </div>
+    <div class="stx-leg"><span><i class="plan"></i>Study minutes</span><span><i class="vio"></i>Activity count</span><span><i class="ok"></i>Day cleared</span><span><i class="bad"></i>Missed</span></div>
+    ${isNow?'':'<div class="stx-quick" style="margin:10px 0 0"><button class="btn" data-stx="wtoday">Back to this week</button></div>'}`;
+}
+
+/* ---- Stat growth over time ---- */
+function renderStatChart(){
+  stxInit(); const box=document.getElementById('stx-growth'); if(!box) return;
+  const today=plDay(), by={}; (state.statHistory||[]).forEach(h=>{ by[h.date]=h; });
+  by[today]=Object.assign({date:today},state.stats);
+  let hist=Object.keys(by).sort().map(k=>by[k]);
+  if(STX.gr!=='all'){ const cut=rpAdd(today,-(+STX.gr)+1); hist=hist.filter(h=>h.date>=cut); }
+  const keys=['STR','AGI','VIT','SEN'], names={STR:'Discipline',AGI:'Focus',VIT:'Endurance',SEN:'Insight'}, colors={STR:'#ff5b8c',AGI:'#3ddc97',VIT:'#5b8cff',SEN:'#e8b93f'};
+  const seg=`<div class="fx-seg">${[['14','14 days'],['30','30 days'],['all','All time']].map(r=>`<button class="btn ${STX.gr===r[0]?'on':''}" data-stx="gr:${r[0]}">${r[1]}</button>`).join('')}</div>`;
+  const first=hist[0]||state.stats, last=hist[hist.length-1]||state.stats;
+  const chips=`<div class="stx-ch">${keys.map(k=>{ const d=(last[k]||0)-(first[k]||0); return `<div><i style="background:${colors[k]}"></i><span>${names[k]}</span><b>${last[k]||0}</b><em class="${d>0?'up':d<0?'dn':''}">${d>0?'+'+d:d<0?d:'·'}</em></div>`; }).join('')}</div>`;
+  if(hist.length<2){ box.innerHTML=seg+`<div class="empty-note">Not enough data yet — stats are recorded when you clear quests.</div>`+chips; return; }
+  const W=320,H=190,L=28,R=12,T=12,B=26, pw=W-L-R, ph=H-T-B;
+  const dn=h=>{ const p=h.date.split('-').map(Number); return Math.round(Date.UTC(p[0],p[1]-1,p[2])/86400000); };
+  const d0=dn(hist[0]), d1=dn(hist[hist.length-1]), span=Math.max(1,d1-d0);
+  let lo=Infinity,hi=-Infinity; hist.forEach(h=>keys.forEach(k=>{ lo=Math.min(lo,h[k]); hi=Math.max(hi,h[k]); }));
+  lo=Math.max(0,Math.floor(lo-2)); hi=Math.ceil(hi+2); if(hi-lo<6) hi=lo+6;
+  const X=h=>L+(dn(h)-d0)/span*pw, Y=v=>T+ph*(1-(v-lo)/(hi-lo));
+  let s=''; for(let i=0;i<=4;i++){ const v=lo+(hi-lo)*i/4, y=Y(v); s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-5}" y="${y+3}" text-anchor="end" fill="var(--ink-faint)" font-size="8.5" font-family="var(--mono)">${Math.round(v)}</text>`; }
+  [0,.5,1].forEach(f=>{ const idx=Math.round((hist.length-1)*f), h=hist[idx]; s+=`<text x="${f===0?L:f===1?W-R:L+pw/2}" y="${H-8}" text-anchor="${f===0?'start':f===1?'end':'middle'}" fill="var(--ink-dim)" font-size="8.5" font-family="var(--mono)">${stxLbl(h.date)}</text>`; });
+  keys.forEach(k=>{
+    const pts=hist.map(h=>`${X(h).toFixed(1)},${Y(h[k]).toFixed(1)}`).join(' ');
+    s+=`<polyline points="${pts}" fill="none" stroke="${colors[k]}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity=".92"/>`;
+    hist.forEach(h=>{ s+=`<circle cx="${X(h).toFixed(1)}" cy="${Y(h[k]).toFixed(1)}" r="2.2" fill="${colors[k]}"><title>${names[k]} ${h[k]} · ${stxLbl(h.date)}</title></circle>`; });
+    const lh=hist[hist.length-1]; s+=`<circle cx="${X(lh).toFixed(1)}" cy="${Y(lh[k]).toFixed(1)}" r="4" fill="${colors[k]}" style="filter:drop-shadow(0 0 4px ${colors[k]})"/>`;
+  });
+  box.innerHTML=seg+`<svg class="stx-svg" viewBox="0 0 ${W} ${H}">${s}</svg>`+chips;
+}
+
+/* ---- Sleep log (Jalali) ---- */
+const STX_SLC=h=>h<6?'var(--danger)':h<7?'var(--gold)':h<=9?'var(--good)':'var(--violet)';
+function stxSlSet(key,prefill){
+  const di=document.getElementById('sleep-date'); di.value=key;
+  const e=(state.sleepLog||[]).find(x=>x.date===key);
+  if(prefill&&e){ document.getElementById('sleep-bed').value=e.bed; document.getElementById('sleep-wake').value=e.wake; }
+  const j=jOfKey(key); STX.sy=j[0]; STX.sm=j[1]; renderSleep();
+}
+function stxSlPrev(){
+  const el=document.getElementById('stx-sl-prev'); if(!el) return;
+  const bed=document.getElementById('sleep-bed').value, wake=document.getElementById('sleep-wake').value, key=document.getElementById('sleep-date').value;
+  if(!bed||!wake){ el.innerHTML=''; return; }
+  const m=sleepMinutes(bed,wake), h=m/60, exists=(state.sleepLog||[]).some(x=>x.date===key);
+  el.innerHTML=`<span class="pill" style="color:${STX_SLC(h)};border-color:${STX_SLC(h)}">${fmtHM(m)}</span><span>${stxFull(key)}</span>${exists?'<span class="pill" style="color:var(--gold)">replaces existing entry</span>':''}`;
+}
+function renderSleep(){
+  stxInit(); const di=document.getElementById('sleep-date'); if(!di) return;
+  if(!di.value) di.value=plDay();
+  const sel=di.value, sj=jOfKey(sel), today=plDay(), tj=jOfKey(today);
+  const ys=[...new Set([tj[0]-1,tj[0],sj[0]])].sort(), len=jLen(sj[0],sj[1]);
+  document.getElementById('stx-sl-pick').innerHTML=
+    `<select data-stxs="d">${Array.from({length:len},(_,i)=>`<option value="${i+1}" ${i+1===sj[2]?'selected':''}>${i+1}</option>`).join('')}</select>`+
+    `<select data-stxs="m">${FX_MON.map((n,i)=>`<option value="${i+1}" ${i+1===sj[1]?'selected':''}>${n}</option>`).join('')}</select>`+
+    `<select data-stxs="y">${ys.map(y=>`<option value="${y}" ${y===sj[0]?'selected':''}>${y}</option>`).join('')}</select>`;
+  const log=(state.sleepLog||[]).slice().sort((a,b)=>a.date<b.date?-1:1), byDate={}; log.forEach(x=>byDate[x.date]=x);
+  const wkStart=d=>rpAdd(d,-jDow(d));
+  // chart points
+  let pts=[];
+  if(sleepRange==='day'){ for(let i=13;i>=0;i--){ const k=rpAdd(today,-i), e=byDate[k]; pts.push({label:String(jOfKey(k)[2]), full:stxFull(k), v:e?e.minutes/60:0}); } }
+  else if(sleepRange==='week'){ for(let i=7;i>=0;i--){ const ws=wkStart(rpAdd(today,-i*7)), ks=Array.from({length:7},(_,n)=>rpAdd(ws,n)), arr=ks.map(k=>byDate[k]).filter(Boolean); pts.push({label:stxLbl(ws), full:'Week of '+stxLbl(ws), v:arr.length?arr.reduce((a,x)=>a+x.minutes,0)/arr.length/60:0}); } }
+  else { for(let i=5;i>=0;i--){ let y=tj[0], m=tj[1]-i; while(m<1){ m+=12; y--; } const arr=log.filter(x=>{ const j=jOfKey(x.date); return j[0]===y&&j[1]===m; }); pts.push({label:FX_MON[m-1].slice(0,3), full:FX_MON[m-1]+' '+y, v:arr.length?arr.reduce((a,x)=>a+x.minutes,0)/arr.length/60:0}); } }
+  const W=320,H=176,L=26,B=24,T=14,pw=W-L-6,ph=H-B-T,bw=pw/pts.length,MAXH=12, Y=h=>T+ph*(1-h/MAXH);
+  let svg=[0,4,8,12].map(h=>`<line x1="${L}" x2="${W-6}" y1="${Y(h)}" y2="${Y(h)}" stroke="${h===8?'#a78bfa':'var(--line)'}" ${h===8?'stroke-dasharray="4 3"':''}/><text x="0" y="${Y(h)+3}" fill="var(--ink-dim)" font-size="8.5" font-family="var(--mono)">${h}h</text>`).join('');
+  svg+=`<text x="${W-6}" y="${Y(8)-3}" text-anchor="end" fill="#a78bfa" font-size="7.5" font-family="var(--mono)">GOAL 8h</text>`;
+  svg+=pts.map((p,i)=>{ const hh=Math.min(p.v,MAXH)/MAXH*ph, x=L+i*bw+bw*.15, cx=x+bw*.35;
+    return (p.v>0?`<rect x="${x}" y="${T+ph-hh}" width="${bw*.7}" height="${hh}" rx="3" fill="${STX_SLC(p.v)}" opacity=".9"><title>${p.full} · ${fmtHM(p.v*60)}</title></rect><text x="${cx}" y="${T+ph-hh-3}" text-anchor="middle" fill="var(--ink)" font-size="7.5" font-family="var(--mono)">${p.v.toFixed(1)}</text>`:`<rect x="${x}" y="${T+ph-1.5}" width="${bw*.7}" height="1.5" fill="var(--ink-faint)"/>`)+`<text x="${cx}" y="${H-8}" text-anchor="middle" fill="var(--ink-dim)" font-size="8" font-family="var(--mono)">${p.label}</text>`; }).join('');
+  document.getElementById('chart-sleep').innerHTML=svg;
+  document.querySelectorAll('#sleep-seg .btn').forEach(b=>b.classList.toggle('on',b.dataset.r===sleepRange));
+  // summary / KPIs
+  const last7=new Set(Array.from({length:7},(_,i)=>rpAdd(today,-i))), last30=new Set(Array.from({length:30},(_,i)=>rpAdd(today,-i)));
+  const r7=log.filter(x=>last7.has(x.date)), r30=log.filter(x=>last30.has(x.date)), r14=log.slice(-14);
+  const avg=a=>a.length?a.reduce((s,x)=>s+x.minutes,0)/a.length:0;
+  const clk=(a,key,shift)=>a.map(x=>{ let t=parseTimeToMinutes(x[key]); if(shift&&t<720) t+=1440; return t; });
+  const avgClock=(a,key,shift)=>{ if(!a.length) return '—'; const t=clk(a,key,shift); return formatTime12h(minutesToHHMM(Math.round(t.reduce((s,v)=>s+v,0)/t.length)%1440)); };
+  const sd=a=>{ if(a.length<2) return null; const m=a.reduce((s,v)=>s+v,0)/a.length; return Math.sqrt(a.reduce((s,v)=>s+(v-m)*(v-m),0)/a.length); };
+  const bedSd=sd(clk(r14,'bed',true));
+  const lastE=log[log.length-1], debt=r7.reduce((s,x)=>s+Math.max(0,480-x.minutes),0);
+  let score=null; if(r7.length){ const dur=r7.reduce((s,x)=>{ const h=x.minutes/60, d=h<7?7-h:h>9?h-9:0; return s+Math.max(0,100-d*30); },0)/r7.length; const reg=bedSd==null?70:Math.max(0,100-bedSd/1.2); score=Math.round(dur*.65+reg*.35); }
+  const kk=(cls,t,b,e)=>`<div class="stx-k ${cls}"><small>${t}</small><b>${b}</b><em>${e}</em></div>`;
+  document.getElementById('stx-sl-kpi').innerHTML=
+    kk(lastE?(lastE.minutes>=420&&lastE.minutes<=540?'good':lastE.minutes<360?'bad':'gold'):'', 'Last night', lastE?fmtHM(lastE.minutes):'—', lastE?stxLbl(lastE.date):'no data')+
+    kk('', '7-day avg', r7.length?fmtHM(avg(r7)):'—', r7.length+' nights')+
+    kk(debt>180?'bad':debt>0?'gold':'good', 'Sleep debt', r7.length?fmtHM(debt):'—', 'vs 8h goal · 7d')+
+    kk(score==null?'':score>=80?'good':score>=55?'gold':'bad', 'Sleep score', score==null?'—':score, bedSd==null?'duration + regularity':'bedtime ±'+Math.round(bedSd)+'m');
+  const best=log.length?log.reduce((a,x)=>x.minutes>a.minutes?x:a):null, worst=log.length?log.reduce((a,x)=>x.minutes<a.minutes?x:a):null;
+  document.getElementById('sleep-sum').innerHTML=log.length?`<span class="pill">30d avg ${r30.length?fmtHM(avg(r30)):'—'}</span><span class="pill">Avg bed ${avgClock(r30,'bed',true)}</span><span class="pill">Avg wake ${avgClock(r30,'wake',false)}</span><span class="pill" style="color:var(--good)">Best ${fmtHM(best.minutes)}</span><span class="pill" style="color:var(--danger)">Worst ${fmtHM(worst.minutes)}</span>`:'<div class="empty-note" style="padding:6px 0">No sleep logged yet. Bars: red &lt;6h · gold 6–7h · green 7–9h · violet &gt;9h · dashed line = 8h.</div>';
+  // calendar
+  const cl=jLen(STX.sy,STX.sm), off=jDow(jKey(STX.sy,STX.sm,1)); let cells='';
+  for(let n=0;n<off;n++) cells+='<div class="stx-cd out"></div>';
+  for(let d=1;d<=cl;d++){ const k=jKey(STX.sy,STX.sm,d), e=byDate[k], h=e?e.minutes/60:0, c=h?STX_SLC(h):'';
+    cells+=`<div class="stx-cd ${k>today?'future':''} ${k===today?'today':''} ${k===sel?'sel':''}" data-stx="sld:${k}" title="${stxFull(k)}${e?' · '+fmtHM(e.minutes):''}" style="${h?`border-color:${c};background:color-mix(in srgb, ${c} 14%, transparent)`:''}"><b style="${h?`color:${c}`:''}">${d}</b><small style="${h?`color:${c}`:''}">${h?h.toFixed(1):''}</small></div>`; }
+  document.getElementById('stx-sl-cal').innerHTML=`<div class="stx-nav"><button class="btn" data-stx="slprev">‹</button><div class="ttl">${FX_MON[STX.sm-1]} ${STX.sy}</div><button class="btn" data-stx="slnext">›</button></div><div class="stx-cal">${STX_WDH()}${cells}</div><div class="stx-leg"><span><i class="bad"></i>&lt;6h</span><span><i class="gold"></i>6–7h</span><span><i class="ok"></i>7–9h</span><span><i class="vio"></i>&gt;9h</span><span>tap a day to log or edit it</span></div>`;
+  // list
+  document.getElementById('sleep-list').innerHTML=log.length?log.slice(-10).reverse().map(x=>`<div class="stx-sle"><div class="d"><span class="dot" style="background:${STX_SLC(x.minutes/60)}"></span>${stxFull(x.date)}<small>${formatTime12h(x.bed)} → ${formatTime12h(x.wake)}</small></div><div class="r"><span style="color:${STX_SLC(x.minutes/60)}">${fmtHM(x.minutes)}</span><a data-sleepdel="${x.date}">remove</a></div></div>`).join(''):'';
+  stxSlPrev();
+}
+document.getElementById('view-stats').addEventListener('click',e=>{
+  const c=e.target.closest('[data-stx]'); if(!c) return; stxInit();
+  const a=c.dataset.stx, today=plDay();
+  if(a==='sprev'){ STX.m--; if(STX.m<1){ STX.m=12; STX.y--; } renderStreakRow(); }
+  else if(a==='snext'){ STX.m++; if(STX.m>12){ STX.m=1; STX.y++; } renderStreakRow(); }
+  else if(a==='stoday'){ const j=jOfKey(today); STX.y=j[0]; STX.m=j[1]; renderStreakRow(); }
+  else if(a==='wprev'){ STX.wk=rpAdd(STX.wk,-7); renderWeeklyChart(); }
+  else if(a==='wnext'){ STX.wk=rpAdd(STX.wk,7); renderWeeklyChart(); }
+  else if(a==='wtoday'){ STX.wk=rpAdd(today,-jDow(today)); renderWeeklyChart(); }
+  else if(a.startsWith('gr:')){ STX.gr=a.slice(3); renderStatChart(); }
+  else if(a==='slprev'){ STX.sm--; if(STX.sm<1){ STX.sm=12; STX.sy--; } renderSleep(); }
+  else if(a==='slnext'){ STX.sm++; if(STX.sm>12){ STX.sm=1; STX.sy++; } renderSleep(); }
+  else if(a.startsWith('sld:')) stxSlSet(a.slice(4),true);
+  else if(a==='slq:today') stxSlSet(today,true);
+  else if(a==='slq:yest') stxSlSet(rpAdd(today,-1),true);
+});
+document.getElementById('view-stats').addEventListener('change',e=>{
+  const s=e.target.closest('[data-stxs]'); if(!s) return;
+  const g=n=>+document.querySelector(`#stx-sl-pick [data-stxs="${n}"]`).value, y=g('y'), m=g('m'), d=Math.min(g('d'),jLen(y,m));
+  stxSlSet(jKey(y,m,d),true);
+});
+['sleep-bed','sleep-wake'].forEach(id=>document.getElementById(id).addEventListener('input',stxSlPrev));
+
+/* ======================= FOCUS > PERFORMANCE v2 ======================= */
+function fxKeysFor(V,range,shift){
+  const t=plDay(), keys=[];
+  if(range==='week'){ const st=rpAdd(rpAdd(t,-jDow(t)),7*((V.woff||0)+shift)); for(let n=0;n<7;n++) keys.push(rpAdd(st,n)); }
+  else if(range==='month'){ let y=V.y, m=V.m+shift; while(m<1){ m+=12; y--; } while(m>12){ m-=12; y++; } for(let d=1;d<=jLen(y,m);d++) keys.push(jKey(y,m,d)); }
+  else FX_SPAN.forEach(sp=>{ for(let d=1;d<=jLen(sp.y,sp.m);d++) keys.push(jKey(sp.y,sp.m,d)); });
+  return keys;
+}
+function fxAgg(keys){
+  const t=plDay(), r={min:0,tests:0,total:0,done:0,ok:0,bad:0,best:0,bestK:null,days:0,studyDays:0};
+  keys.forEach(k=>{ const i=fxInfo(k); r.min+=i.min; r.tests+=i.tests; r.total+=i.total; r.done+=i.done; const c=fxCls(i,k); if(c==='ok') r.ok++; if(c==='bad') r.bad++; if(k<=t) r.days++; if(i.min>0) r.studyDays++; if(i.min>r.best){ r.best=i.min; r.bestK=k; } });
+  return r;
+}
+function fxRenderStats(){
+  fxInit(); const V=fxV, today=plDay(), col={ok:'var(--good)',bad:'var(--danger)',plan:'var(--blue)',none:'var(--ink-faint)'};
+  const keys=fxKeysFor(V,V.range,0), cur=fxAgg(keys), prev=V.range==='year'?null:fxAgg(fxKeysFor(V,V.range,-1));
+  // ---- KPI cards ----
+  const donePct=cur.total?Math.round(cur.done/cur.total*100):0, avg=cur.days?Math.round(cur.min/cur.days):0;
+  const kk=(cls,t,b,e)=>`<div class="stx-k ${cls}"><small>${t}</small><b>${b}</b><em>${e}</em></div>`;
+  document.getElementById('fx-kpi').innerHTML=
+    kk('','Study time',rpHM(cur.min),prev?stxDelta(cur.min,prev.min):cur.studyDays+' study days')+
+    kk('vio','Tests solved',cur.tests,prev?stxDelta(cur.tests,prev.tests):'—')+
+    kk(donePct>=85?'good':donePct>=50?'gold':cur.total?'bad':'',  'Quests done',cur.done+'/'+cur.total,donePct+'% completion')+
+    kk('good','Flawless days',cur.ok,cur.bad+' missed')+
+    kk('','Daily average',stxShort(avg),'over '+cur.days+' days')+
+    kk('gold','Best day',cur.best?stxShort(cur.best):'—',cur.bestK?stxLbl(cur.bestK):'no data');
+  // ---- navigation (Jalali) ----
+  const nav=document.getElementById('fx-nav'); let ttl='', navH='';
+  if(V.range==='week'){ const st=keys[0]; ttl=stxWeekTitle(st); const now=!(V.woff||0);
+    navH=`<button class="btn" data-fx="wprev">‹ Week</button><div class="ttl">${ttl}<small>${now?'THIS WEEK':'SAT → FRI'}</small></div>${now?'':'<button class="btn" data-fx="wtoday">Now</button>'}<button class="btn" data-fx="wnext">Week ›</button>`; }
+  else if(V.range==='month'){ navH=`<button class="btn" data-fx="prev">‹</button><div class="ttl">${FX_MON[V.m-1]} ${V.y}<small>${jLen(V.y,V.m)} DAYS</small></div><button class="btn" data-fx="next">›</button>`; }
+  else navH=`<div class="ttl">${FX_SPAN[0].y}–${FX_SPAN[11].y}<small>${FX_MON[FX_SPAN[0].m-1]} ${FX_SPAN[0].y} → ${FX_MON[FX_SPAN[11].m-1]} ${FX_SPAN[11].y}</small></div>`;
+  nav.innerHTML=navH;
+  // ---- segmented controls ----
+  const seg=(k,arr)=>arr.map(x=>`<button class="btn ${V[k]===x[0]?'on':''}" data-fx="set:${k}:${x[0]}">${x[1]}</button>`).join('');
+  document.getElementById('fx-seg').innerHTML=seg('range',[['week','Week'],['month','Month'],['year','Year']])+'<span style="width:10px"></span>'+seg('type',[['bar','Bars'],['column','Columns'],['dot','Dots']])+'<span style="width:10px"></span>'+seg('metric',[['min','Minutes'],['tests','Tests'],['pct','Done %']]);
+  // ---- chart ----
+  const infos=keys.map(k=>({k,i:fxInfo(k),j:jOfKey(k)})), val=a=>V.metric==='min'?a.min:V.metric==='tests'?a.tests:(a.total?Math.round(a.done/a.total*100):0);
+  const fmt=v=>V.metric==='pct'?v+'%':V.metric==='min'?stxShort(v):String(v);
+  let pts;
+  if(V.range==='year'&&V.type!=='dot'){ pts=FX_SPAN.map(sp=>{ const a={min:0,tests:0,total:0,done:0}; infos.filter(x=>x.j[1]===sp.m&&x.j[0]===sp.y).forEach(x=>{ a.min+=x.i.min; a.tests+=x.i.tests; a.total+=x.i.total; a.done+=x.i.done; }); return {label:FX_MON[sp.m-1].slice(0,3),full:FX_MON[sp.m-1]+' '+sp.y,v:val(a),cls:a.total?(a.done===a.total?'ok':'bad'):'none',fut:false,tod:sp.y===jOfKey(today)[0]&&sp.m===jOfKey(today)[1]}; }); }
+  else pts=infos.map(x=>({label:V.range==='week'?FX_WD[jDow(x.k)]+' '+x.j[2]:V.range==='year'?(x.j[2]===1?FX_MON[x.j[1]-1].slice(0,3):''):''+x.j[2],full:stxFull(x.k),v:val(x.i),cls:fxCls(x.i,x.k),fut:x.k>today,tod:x.k===today}));
+  const n=pts.length, rawMax=Math.max(...pts.map(p=>p.v),0), max=V.metric==='pct'?100:Math.max(V.metric==='min'?60:4,rawMax), past=pts.filter(p=>!p.fut), avgV=past.length?past.reduce((s,p)=>s+p.v,0)/past.length:0;
+  const ax=v=>V.metric==='pct'?Math.round(v)+'%':V.metric==='min'?(v>=60?(Math.round(v/6)/10)+'h':Math.round(v)+'m'):String(Math.round(v));
+  const bestIdx=rawMax>0?pts.findIndex(p=>p.v===rawMax):-1; let svg='';
+  if(V.type==='bar'){
+    const rh=n>16?14:26, W=640, L=76, H=n*rh+8, scale=W-L-70;
+    svg=`<svg class="fx-svg" viewBox="0 0 ${W} ${H}">`+pts.map((p,i)=>{ const w=scale*p.v/max, y=i*rh;
+      return `<text x="0" y="${y+rh*.68}" fill="${p.tod?'var(--gold)':'var(--ink-dim)'}" font-size="9.5" font-family="var(--mono)">${p.label}</text><rect x="${L}" y="${y+3}" width="${scale}" height="${rh-6}" rx="3" fill="var(--panel-2)"/><rect x="${L}" y="${y+3}" width="${Math.max(2,w)}" height="${rh-6}" rx="3" fill="${col[p.cls]}" opacity="${p.fut?.35:.9}"><title>${p.full} · ${fmt(p.v)}</title></rect><text x="${L+Math.max(2,w)+6}" y="${y+rh*.68}" fill="${i===bestIdx?'var(--gold)':'var(--ink)'}" font-size="9.5" font-family="var(--mono)">${p.v?fmt(p.v):''}${i===bestIdx?' ★':''}</text>`; }).join('')+'</svg>';
+  } else {
+    const W=640,H=236,L=40,B=26,T=18,pw=W-L-10,ph=H-B-T,bw=pw/n,step=Math.ceil(n/12), showV=n<=14;
+    const Yv=v=>T+ph*(1-v/max);
+    svg=`<svg class="fx-svg" viewBox="0 0 ${W} ${H}">`+[0,.25,.5,.75,1].map(f=>`<line x1="${L}" x2="${W-10}" y1="${T+ph*(1-f)}" y2="${T+ph*(1-f)}" stroke="var(--line)"/><text x="${L-6}" y="${T+ph*(1-f)+3}" text-anchor="end" fill="var(--ink-faint)" font-size="9" font-family="var(--mono)">${ax(max*f)}</text>`).join('');
+    if(V.type==='dot'&&n<=62) svg+=`<polyline fill="none" stroke="var(--line-bright)" stroke-width="1.2" points="${pts.map((p,i)=>`${L+bw*(i+.5)},${Yv(p.v)}`).join(' ')}"/>`;
+    svg+=pts.map((p,i)=>{ const h=ph*p.v/max, cx=L+bw*(i+.5), c=col[p.cls], showLab=(i%step===0||(V.range==='year'&&V.type==='dot'))&&p.label;
+      const lab=showLab?`<text x="${cx}" y="${H-8}" text-anchor="middle" fill="${p.tod?'var(--gold)':'var(--ink-faint)'}" font-size="9" font-family="var(--mono)">${p.label}</text>`:'';
+      const vl=showV&&p.v?`<text x="${cx}" y="${T+ph-Math.max(1.5,h)-6}" text-anchor="middle" fill="${i===bestIdx?'var(--gold)':'var(--ink-dim)'}" font-size="9" font-family="var(--mono)">${fmt(p.v)}${i===bestIdx?' ★':''}</text>`:'';
+      const mark=V.type==='column'?`<rect x="${L+i*bw+bw*.16}" y="${T+ph-Math.max(1.5,h)}" width="${bw*.68}" height="${Math.max(1.5,h)}" rx="${Math.min(5,bw*.2)}" fill="${c}" opacity="${p.fut?.3:.9}"><title>${p.full} · ${fmt(p.v)}</title></rect>`:`<circle cx="${cx}" cy="${T+ph-h}" r="${n>60?2.3:4.6}" fill="${c}" opacity="${p.fut?.35:1}" style="filter:drop-shadow(0 0 3px ${c})"><title>${p.full} · ${fmt(p.v)}</title></circle>`;
+      return mark+vl+lab; }).join('');
+    if(avgV>0&&V.metric!=='pct') svg+=`<line x1="${L}" x2="${W-10}" y1="${Yv(avgV)}" y2="${Yv(avgV)}" stroke="var(--violet)" stroke-dasharray="5 4" opacity=".85"/><text x="${W-10}" y="${Yv(avgV)-4}" text-anchor="end" fill="var(--violet)" font-size="9" font-family="var(--mono)">AVG ${fmt(Math.round(avgV))}</text>`;
+    svg+='</svg>';
+  }
+  document.getElementById('fx-chart').innerHTML=svg;
+  document.getElementById('fx-sum').innerHTML=`<div class="stx-leg" style="margin-top:4px"><span><i class="ok"></i>All parts done</span><span><i class="bad"></i>Incomplete</span><span><i class="plan"></i>Planned</span><span><i></i>Nothing planned</span><span><i class="vio"></i>Average</span><span><i class="gold"></i>Best ★ / today</span></div>`;
+}
+document.getElementById('fx-stats').addEventListener('click',e=>{
+  const b=e.target.closest('[data-fx]'); if(!b) return; const f=b.dataset.fx;
+  if(f==='wprev'||f==='wnext'||f==='wtoday'){ fxInit(); fxV.woff=f==='wtoday'?0:(fxV.woff||0)+(f==='wnext'?1:-1); fxRenderStats(); }
+});
+
+
+/* ======================= 24h TIME PICKER · NOTICE DEADLINE · HOME VISIBILITY ======================= */
+function nzCut(){ try{ const t=(state&&state.noticeTime)||'00:00', a=t.split(':').map(Number); return (a[0]||0)*60+(a[1]||0); }catch(e){ return 0; } }
+function nzEnd(now){ const c=nzCut(), e=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,c,0,0); if(e<=now) e.setDate(e.getDate()+1); return e; }
+function tp24Open(init,title,cb){
+  let a=(/^\d{1,2}:\d{2}$/.test(init||'')?init:'00:00').split(':').map(Number), h=a[0], m=a[1];
+  const bg=document.createElement('div'); bg.className='modal-bg'; bg.style.zIndex=400; const P=n=>String(n).padStart(2,'0');
+  const draw=()=>{ bg.innerHTML=`<div class="sys-panel tp-card"><div class="tick-bl"></div><div class="tick-br"></div><div class="sys-label">${title}</div>
+    <div class="tp-disp">${P(h)}:${P(m)}</div><div class="tp-lab">HOUR · 24H</div>
+    <div class="tp-grid h">${Array.from({length:24},(_,i)=>`<button type="button" data-h="${i}" class="${i===h?'on':''}">${P(i)}</button>`).join('')}</div>
+    <div class="tp-lab">MINUTE</div><div class="tp-grid m">${Array.from({length:12},(_,i)=>`<button type="button" data-m="${i*5}" class="${i*5===m?'on':''}">${P(i*5)}</button>`).join('')}</div>
+    <div class="tp-fine"><button type="button" data-d="-1">− 1 min</button><button type="button" data-d="1">+ 1 min</button></div>
+    <div class="tp-act"><button type="button" class="btn" data-a="x">Cancel</button><button type="button" class="btn primary" data-a="ok">Set</button></div></div>`; };
+  bg.addEventListener('click',e=>{
+    if(e.target===bg){ bg.remove(); return; }
+    const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.h!==undefined) h=+b.dataset.h;
+    else if(b.dataset.m!==undefined) m=+b.dataset.m;
+    else if(b.dataset.d){ let t=h*60+m+ +b.dataset.d; t=(t+1440)%1440; h=Math.floor(t/60); m=t%60; }
+    else if(b.dataset.a==='x'){ bg.remove(); return; }
+    else if(b.dataset.a==='ok'){ bg.remove(); cb(P(h)+':'+P(m)); return; }
+    draw();
+  });
+  draw(); document.body.appendChild(bg);
+}
+function tpEnhance(el){
+  if(el.dataset.tp24) return; el.dataset.tp24='1';
+  const v=el.value; el.type='text'; el.readOnly=true; el.setAttribute('inputmode','none'); el.setAttribute('autocomplete','off'); el.classList.add('tp24'); el.value=v||'';
+  el.addEventListener('click',()=>{ const lb=el.closest('.field'); tp24Open(el.value,(lb&&lb.querySelector('label')?lb.querySelector('label').textContent:'Select time').toUpperCase(),val=>{ el.value=val; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }); });
+}
+function tpScan(){ document.querySelectorAll('input[type="time"]').forEach(tpEnhance); }
+new MutationObserver(tpScan).observe(document.body,{childList:true,subtree:true}); tpScan();
+
+function renderProfExtra(){
+  const box=document.getElementById('prof-extra'); if(!box) return;
+  const dq=state.showDailyQuests!==false, sq=state.showSideQuests!==false;
+  box.innerHTML=`<div class="profile-row" style="align-items:center;gap:10px"><span>System Notice deadline<br><small style="color:var(--ink-dim);font-size:10.5px">The day resets at this time (24h)</small></span><span class="pf-btns"><span class="pf-val">${state.noticeTime||'00:00'}</span><button class="btn" data-pf="time" style="padding:7px 14px;font-size:11px">Change</button><button class="btn" data-pf="reset" style="padding:7px 10px;font-size:11px">00:00</button></span></div>
+    <div class="profile-row" style="align-items:center"><span>Daily Quest on Home</span><button class="btn" data-pf="dq" role="switch" aria-checked="${dq}" style="padding:7px 14px;font-size:11px">${dq?'Shown':'Hidden'}</button></div>
+    <div class="profile-row" style="border-bottom:none;align-items:center"><span>Side Quests on Home</span><button class="btn" data-pf="sq" role="switch" aria-checked="${sq}" style="padding:7px 14px;font-size:11px">${sq?'Shown':'Hidden'}</button></div>
+    <p style="font-size:11.5px;color:var(--ink-dim);line-height:1.5;margin-top:8px">Hiding the Daily Quest swaps it for a detailed System Notice countdown on Home. Quests keep running in the background. Changing the deadline mid-day can shift which day counts as “today”.</p>`;
+}
+function nzSetTime(v){
+  state.noticeTime=v; save();
+  try{ plannerRoll(); renderPlanner(); renderAll(); }catch(e){}
+  updatePlannerCountdown(); updateQuestTimer(); renderProfExtra(); nzTick();
+  toast('<b>DEADLINE SET</b><br>'+v);
+}
+document.getElementById('prof-extra').addEventListener('click',e=>{
+  const b=e.target.closest('[data-pf]'); if(!b) return; const a=b.dataset.pf;
+  if(a==='time') tp24Open(state.noticeTime||'00:00','SYSTEM NOTICE DEADLINE',nzSetTime);
+  else if(a==='reset') nzSetTime('00:00');
+  else if(a==='dq'){ state.showDailyQuests=state.showDailyQuests===false; save(); renderProfExtra(); nzTick(); }
+  else if(a==='sq'){ state.showSideQuests=state.showSideQuests===false; save(); renderProfExtra(); nzTick(); }
+});
+document.querySelector('.tab[data-view="profile"]').addEventListener('click',renderProfExtra);
+
+function nzTick(){
+  try{
+    document.body.classList.toggle('no-dq',state.showDailyQuests===false);
+    document.body.classList.toggle('no-sq',state.showSideQuests===false);
+    const dl=document.getElementById('pl-dl'); if(dl) dl.textContent=state.noticeTime||'00:00';
+    const box=document.getElementById('home-notice'); if(!box||state.showDailyQuests!==false) return;
+    const now=new Date(), end=nzEnd(now), d=Math.max(0,end-now), P=n=>String(n).padStart(2,'0'), pct=Math.min(100,Math.max(0,(1-d/86400000)*100));
+    const today=plDay(), ts=plLive().filter(t=>t.date===today), done=ts.filter(t=>t.done).length, inf=fxInfo(today);
+    const hhmm=P(end.getHours())+':'+P(end.getMinutes());
+    box.innerHTML=`<div class="section-title"><span class="t">System Notice</span></div><div class="sys-panel" style="margin:0 16px 14px"><div class="tick-bl"></div><div class="tick-br"></div>
+      <div class="quest-head"><h3>Time Remaining</h3><div class="quest-timer pl-count">${P(Math.floor(d/3600000))}:${P(Math.floor(d%3600000/60000))}:${P(Math.floor(d%60000/1000))}</div></div>
+      <div class="hn-bar"><i style="width:${pct.toFixed(1)}%"></i></div>
+      <div class="hn-sub">Deadline <b>${hhmm}</b> · ${pct.toFixed(0)}% of the day elapsed</div>
+      <div class="pl-meta"><span class="pill">${done}/${ts.length} study parts</span><span class="pill">${inf.min} min studied</span><span class="pill">${inf.tests} tests</span></div>
+      <button class="btn full hn-btn" data-gofocus>Open Focus</button></div>`;
+  }catch(e){}
+}
+setInterval(nzTick,1000); setTimeout(()=>{ nzTick(); renderProfExtra(); },300);
+
 if(isStandaloneLaunch()){
   runSplashScreen(init);
 } else {
@@ -6479,11 +6819,92 @@ if(isStandaloneLaunch()){
 </script>
 
 
-<!-- Cloudflare Web Analytics -->
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79399bb396cc45ec90d089369374884e"}'></script>
-<!-- End Cloudflare Web Analytics -->
 
-  
+<style id="stx-css">
+/* ===== Stats tab v2 + Focus performance (Jalali) ===== */
+.stx-panel{ margin:0 16px 16px; }
+.stx-kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(98px,1fr)); gap:8px; margin-bottom:14px; }
+.stx-k{ border:1px solid var(--line); background:var(--panel-2); border-radius:10px; padding:10px 10px 9px; min-width:0; }
+.stx-k small{ display:block; font:600 9px var(--mono); letter-spacing:.14em; color:var(--ink-dim); text-transform:uppercase; }
+.stx-k b{ display:block; font:700 19px var(--mono); color:var(--ink); margin:5px 0 3px; white-space:nowrap; }
+.stx-k em{ display:block; font:10px var(--mono); font-style:normal; color:var(--ink-dim); }
+.stx-k.hot{ border-color:#ff7a2f66; background:linear-gradient(160deg,rgba(255,122,47,.14),var(--panel-2)); }
+.stx-k.hot b{ color:#ffb36b; }
+.stx-k.good b{ color:var(--good); } .stx-k.bad b{ color:var(--danger); } .stx-k.gold b{ color:var(--gold); } .stx-k.vio b{ color:var(--violet); }
+.stx-k .up,.stx-nav .up,.stx-ch .up{ color:var(--good); } .stx-k .dn,.stx-nav .dn,.stx-ch .dn{ color:var(--danger); }
+.stx-nav{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+.stx-nav .ttl{ flex:1; text-align:center; font:600 12px var(--mono); letter-spacing:.14em; color:var(--ink); }
+.stx-nav .ttl small{ display:block; font-size:9.5px; letter-spacing:.08em; color:var(--ink-dim); margin-top:2px; font-weight:500; }
+.stx-nav .btn{ padding:7px 12px; font-size:10.5px; }
+.stx-cal{ display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+.stx-cal .h{ text-align:center; font:600 9px var(--mono); color:var(--ink-dim); letter-spacing:.08em; padding:3px 0; }
+.stx-cal .h.fri{ color:var(--danger); opacity:.8; }
+.stx-cd{ aspect-ratio:1; min-height:36px; border:1px solid var(--line); border-radius:9px; background:var(--panel-2); display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:var(--mono); min-width:0; transition:.15s; }
+.stx-cd b{ font-size:12.5px; color:var(--ink-dim); line-height:1.1; }
+.stx-cd small{ font-size:9px; height:11px; line-height:11px; color:var(--ink-faint); }
+.stx-cd.out{ visibility:hidden; }
+.stx-cd.ok{ border-color:var(--good); background:rgba(61,220,151,.13); } .stx-cd.ok b,.stx-cd.ok small{ color:var(--good); }
+.stx-cd.bad{ border-color:var(--danger); background:rgba(255,59,92,.1); } .stx-cd.bad b,.stx-cd.bad small{ color:var(--danger); }
+.stx-cd.rest{ border-color:#3ddc9755; background:rgba(61,220,151,.04); } .stx-cd.rest small{ color:var(--good); opacity:.7; }
+.stx-cd.future{ opacity:.45; }
+.stx-cd.today{ box-shadow:0 0 0 2px var(--void),0 0 0 3.5px var(--gold); } .stx-cd.today b{ color:var(--gold); }
+.stx-cd.sel{ outline:2px solid var(--violet); outline-offset:1px; }
+.stx-cd[data-stx]{ cursor:pointer; } .stx-cd[data-stx]:hover{ filter:brightness(1.35); }
+.stx-leg{ display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; font:9.5px var(--mono); color:var(--ink-dim); }
+.stx-leg i{ display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:-1px; background:var(--ink-faint); }
+.stx-leg i.ok{ background:var(--good); } .stx-leg i.bad{ background:var(--danger); } .stx-leg i.plan{ background:var(--blue); } .stx-leg i.rest{ background:#3ddc9766; } .stx-leg i.vio{ background:var(--violet); } .stx-leg i.gold{ background:var(--gold); }
+.stx-bars{ display:grid; grid-template-columns:repeat(7,1fr); gap:7px; height:190px; align-items:stretch; }
+.stx-bc{ display:flex; flex-direction:column; min-width:0; }
+.stx-track{ flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; border-bottom:1px solid var(--line-bright); }
+.stx-track .v{ font:600 9.5px var(--mono); color:var(--ink-dim); margin-bottom:4px; white-space:nowrap; }
+.stx-track .bar{ width:100%; max-width:38px; border-radius:7px 7px 2px 2px; background:linear-gradient(180deg,#7ea3ff,#3c63c9); min-height:3px; }
+.stx-bc.ok .bar{ background:linear-gradient(180deg,#5eecb1,#1f9d68); } .stx-bc.bad .bar{ background:linear-gradient(180deg,#ff6b86,#b21f3d); }
+.stx-bc.none .bar,.stx-bc.future .bar{ background:var(--line-bright); } .stx-bc.future{ opacity:.5; }
+.stx-bc.best .v{ color:var(--gold); }
+.stx-bc .lb{ text-align:center; padding-top:7px; font-family:var(--mono); }
+.stx-bc .lb small{ display:block; font-size:8.5px; letter-spacing:.08em; color:var(--ink-dim); }
+.stx-bc .lb b{ display:block; font-size:13px; color:var(--ink); margin-top:1px; }
+.stx-bc.today .lb small,.stx-bc.today .lb b{ color:var(--gold); }
+.stx-dots{ display:flex; justify-content:center; gap:2px; margin-top:4px; height:5px; }
+.stx-dots i{ width:4px; height:4px; border-radius:50%; background:var(--violet); }
+.stx-ch{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+.stx-ch div{ display:flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:10px; background:var(--panel-2); padding:8px 10px; font-family:var(--mono); }
+.stx-ch i{ width:9px; height:9px; border-radius:3px; flex:none; }
+.stx-ch span{ font-size:10px; color:var(--ink-dim); flex:1; letter-spacing:.06em; }
+.stx-ch b{ font-size:14px; color:var(--ink); } .stx-ch em{ font-style:normal; font-size:10px; min-width:26px; text-align:right; }
+.stx-svg{ width:100%; display:block; }
+.stx-pick{ display:grid; grid-template-columns:1fr 1.6fr 1fr; gap:6px; }
+.stx-pick select{ width:100%; }
+.stx-quick{ display:flex; gap:6px; margin:-2px 0 10px; } .stx-quick .btn{ padding:6px 12px; font-size:10.5px; }
+.stx-prev{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 12px; font:11px var(--mono); color:var(--ink-dim); }
+.stx-sle{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-family:var(--mono); }
+.stx-sle .d{ font-size:11.5px; color:var(--ink); } .stx-sle .d small{ display:block; font-size:10px; color:var(--ink-dim); margin-top:2px; }
+.stx-sle .r{ display:flex; align-items:center; gap:10px; font-size:12px; font-weight:700; }
+.stx-sle .r a{ font-size:10px; font-weight:400; color:var(--danger); cursor:pointer; }
+.stx-sle .dot{ width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:6px; }
+#fx-stats .stx-nav{ margin-top:2px; }
+#fx-stats .stx-kpis{ grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); }
+@media (max-width:420px){ .stx-bars{ gap:4px; } .stx-track .v{ font-size:8.5px; } .stx-ch{ grid-template-columns:1fr; } }
+</style>
 
+<style id="tp-css">
+body.no-dq #home-dq{display:none!important} body.no-sq #home-sq{display:none!important}
+#home-notice{display:none} body.no-dq #home-notice{display:block}
+.hn-bar{height:6px;border:1px solid var(--line);background:var(--panel-2);margin:12px 0 10px;overflow:hidden}
+.hn-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--danger))}
+.hn-sub{font:11px var(--mono);color:var(--ink-dim);line-height:1.6}.hn-sub b{color:var(--ink)}
+.hn-btn{margin-top:12px}
+input.tp24{cursor:pointer;caret-color:transparent}
+.tp-card{max-width:340px;width:100%}
+.tp-disp{font:700 40px var(--mono);letter-spacing:.1em;text-align:center;color:var(--ink);margin:6px 0 12px;text-shadow:0 0 14px var(--blue-glow)}
+.tp-lab{font:600 9.5px var(--mono);letter-spacing:.16em;color:var(--ink-dim);margin:10px 0 6px}
+.tp-grid{display:grid;gap:5px}.tp-grid.h{grid-template-columns:repeat(6,1fr)}.tp-grid.m{grid-template-columns:repeat(6,1fr)}
+.tp-grid button,.tp-fine button{font:600 12px var(--mono);padding:9px 0;border:1px solid var(--line-bright);background:var(--panel-2);color:var(--ink-dim);cursor:pointer;border-radius:6px}
+.tp-grid button.on{border-color:var(--blue);color:var(--blue);background:rgba(91,140,255,.16)}
+.tp-fine{display:flex;gap:6px;margin-top:8px}.tp-fine button{flex:1}
+.tp-act{display:flex;gap:8px;margin-top:14px}.tp-act .btn{flex:1}
+.pf-val{font:700 15px var(--mono);color:var(--ink);margin-right:10px}
+.pf-btns{display:flex;align-items:center;gap:6px}
+</style>
 </body>
 </html>
