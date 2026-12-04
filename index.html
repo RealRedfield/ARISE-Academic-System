@@ -1597,17 +1597,19 @@ body{
 
 <!-- ============ ONBOARDING ============ -->
 <div id="onboarding" style="display:none;">
-  <div class="ob-progress"><i id="p1"></i><i id="p2"></i><i id="p3"></i><i id="p4"></i></div>
+  <div class="ob-progress" style="display:none"><i id="p1"></i><i id="p2"></i><i id="p3"></i><i id="p4"></i></div>
 
   <div class="ob-step active" data-step="1">
     <h1>SYSTEM INITIALIZATION</h1>
-    <p class="sub">An unknown presence has chosen you. Before granting access, the System requires your details.</p>
+    <p class="sub">An unknown presence has chosen you. Before granting access, the System only needs your codename.</p>
     <div class="field"><label>Codename</label><input type="text" id="ob-name" placeholder="What should the System call you?"></div>
+    <div style="display:none">
     <div class="row">
       <div class="field" style="flex:1;"><label>Height (cm)</label><input type="number" id="ob-height" placeholder="175"></div>
       <div class="field" style="flex:1;"><label>Weight (kg)</label><input type="number" id="ob-weight" placeholder="70"></div>
     </div>
     <div class="field"><label>Age</label><input type="number" id="ob-age" placeholder="25"></div>
+    </div>
   </div>
 
   <div class="ob-step" data-step="2">
@@ -1653,7 +1655,7 @@ body{
 
   <div class="ob-nav">
     <button class="btn full" id="ob-back" style="display:none;">Back</button>
-    <button class="btn primary full" id="ob-next">Continue</button>
+    <button class="btn primary full" id="ob-next">Begin Awakening</button>
   </div>
 </div>
 
@@ -2362,7 +2364,7 @@ function renderObProgress(){
 function showObStep(i){
   obSteps.forEach((s,idx)=> s.classList.toggle('active', idx===i));
   document.getElementById('ob-back').style.display = i===0 ? 'none':'block';
-  document.getElementById('ob-next').textContent = i===3 ? 'Begin Awakening' : 'Continue';
+  document.getElementById('ob-next').textContent = 'Begin Awakening';
   renderObProgress();
 }
 document.getElementById('ob-equip').addEventListener('click', e=>{
@@ -2378,7 +2380,6 @@ document.getElementById('ob-goal').addEventListener('click', e=>{
   obGoal = c.dataset.val;
 });
 document.getElementById('ob-next').addEventListener('click', ()=>{
-  if(obIndex < 3){ obIndex++; showObStep(obIndex); return; }
   const name = document.getElementById('ob-name').value.trim() || "Hunter";
   const height = parseFloat(document.getElementById('ob-height').value) || 175;
   const weight = parseFloat(document.getElementById('ob-weight').value) || 70;
